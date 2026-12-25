@@ -7386,15 +7386,15 @@ const VideoSourceConfig = ({
   };
 
   const handleAddSource = () => {
-    if (!newSource.name || !newSource.key || !newSource.api) return;
-    withLoading('addSource', async () => {
-      await callSourceApi({
-        action: 'add',
-        key: newSource.key,
-        name: newSource.name,
-        api: newSource.api,
-        detail: newSource.detail,
-      });
+  if (!newSource.name || !newSource.api) return;
+  withLoading('addSource', async () => {
+    await callSourceApi({
+      action: 'add',
+      key: newSource.key.trim(),
+      name: newSource.name,
+      api: newSource.api,
+      detail: newSource.detail,
+    });
       setNewSource({
         name: '',
         key: '',
