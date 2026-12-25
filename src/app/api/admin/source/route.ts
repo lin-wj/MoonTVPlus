@@ -91,16 +91,16 @@ export async function POST(request: NextRequest) {
 
     switch (action) {
      case 'add': {
-  const { key, name, api, detail } = body as {
-    key?: string;
-    name?: string;
-    api?: string;
-    detail?: string;
-  };
+      const { key, name, api, detail } = body as {
+      key?: string;
+      name?: string;
+      api?: string;
+      detail?: string;
+      };
 
-  if (!name || !api) {
-    return NextResponse.json({ error: '缺少必要参数' }, { status: 400 });
-  }
+      if (!name || !api) {
+      return NextResponse.json({ error: '缺少必要参数' }, { status: 400 });
+    }
 
   // 未填写 Key 时自动生成唯一标识
   let sourceKey = (key || '').trim();
@@ -114,13 +114,13 @@ export async function POST(request: NextRequest) {
       sourceKey = `${baseKey}_${suffix++}`;
     }
   }
-        if (key.startsWith('emby')) {
+        if (sourceKey.startsWith('emby')) {
           return NextResponse.json(
             { error: 'emby 开头的 key 是保留关键字，不能作为视频源 key' },
             { status: 400 }
           );
         }
-        if (isTVBoxBridgeSource(key)) {
+        if (isTVBoxBridgeSource(sourceKey)) {
           return NextResponse.json(
             { error: 'tvbox: 开头的 key 是保留关键字，不能作为视频源 key' },
             { status: 400 }
