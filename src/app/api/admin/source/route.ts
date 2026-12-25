@@ -126,11 +126,11 @@ export async function POST(request: NextRequest) {
             { status: 400 }
           );
         }
-        if (adminConfig.SourceConfig.some((s) => s.key === key)) {
+        if (adminConfig.SourceConfig.some((s) => s.key === sourceKey)) {
           return NextResponse.json({ error: '该源已存在' }, { status: 400 });
         }
         adminConfig.SourceConfig.push({
-          key,
+          key: sourceKey,
           name,
           api,
           detail,
