@@ -8438,7 +8438,6 @@ const VideoSourceConfig = ({
               onClick={handleAddSource}
               disabled={
                 !newSource.name ||
-                !newSource.key ||
                 !newSource.api ||
                 isLoading('addSource')
               }
